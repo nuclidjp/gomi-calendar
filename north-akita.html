@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>北秋田市 年度カレンダー</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="north-akita-page">
+  <header class="site-header">
+    <a class="brand" href="index.html">ごみカレンダー</a>
+    <nav><a href="recycle-center.html">リサイクルセンター</a></nav>
+  </header>
+  <main class="page-container">
+    <a class="back-link" href="index.html">← カレンダー選択へ</a>
+    <h1>北秋田市 ごみ収集カレンダー</h1>
+    <p class="lead">地区を選ぶと、4月から翌年3月までの収集日を表示します。</p>
+    <section class="control-panel" aria-label="表示設定">
+      <label>
+        地区
+        <select id="area-select"></select>
+      </label>
+      <label>
+        年度（開始年）
+        <input id="year-input" type="number" min="2020" max="2100" step="1">
+      </label>
+      <button id="print-calendar" class="secondary-button" type="button">印刷</button>
+    </section>
+    <p id="calendar-title" class="section-title" aria-live="polite"></p>
+    <div id="annual-calendar" class="annual-calendar"></div>
+    <details class="rules-details">
+      <summary>収集ルール一覧（入力表）</summary>
+      <p class="small-note">各セルのプルダウンから曜日・週のルールを選べます。空欄は収集なしです。プラ以降の品目は収集週の間に必ず1週空き、連続する週（例：第1・第2）は選べません。</p>
+      <div class="rules-actions">
+        <button id="edit-rules" class="secondary-button" type="button">ルールを編集</button>
+        <button id="save-rules" class="primary-button" type="button" disabled>変更を保存</button>
+        <button id="cancel-rules" class="secondary-button" type="button" disabled>編集を取り消す</button>
+        <button id="reset-rules" class="secondary-button" type="button">Excel初期値に戻す</button>
+      </div>
+      <p id="rules-status" class="status-message" role="status" aria-live="polite"></p>
+      <div id="rules-table" class="table-scroll"></div>
+      <p class="small-note">変更内容はこのブラウザー内に保存されます。12月31日～1月3日は収集休止です。阿仁・南鷹巣の不燃ごみには1月の振替ルールがあります。</p>
+    </details>
+  </main>
+  <script src="collection-rules.js"></script>
+  <script src="north-akita.js"></script>
+</body>
+</html>

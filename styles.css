@@ -1,0 +1,936 @@
+:root {
+  color-scheme: light;
+  --ink: #20302b;
+  --muted: #64736d;
+  --line: #d7e1dc;
+  --surface: #ffffff;
+  --background: #f3f7f4;
+  --green: #2a7155;
+  --green-dark: #1c533d;
+  --green-soft: #e5f2ea;
+  --orange-soft: #fff0dc;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--background);
+  line-height: 1.55;
+}
+
+a {
+  color: var(--green-dark);
+}
+
+.site-header {
+  min-height: 58px;
+  padding: 0 max(20px, calc((100% - 1180px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--green-dark);
+  color: white;
+}
+
+.site-header a {
+  color: white;
+  text-decoration: none;
+}
+
+.brand {
+  font-weight: 750;
+  letter-spacing: 0.03em;
+}
+
+.site-header nav {
+  font-size: 0.92rem;
+}
+
+.page-container {
+  width: min(1180px, calc(100% - 32px));
+  margin: 30px auto 64px;
+}
+
+h1 {
+  margin: 18px 0 8px;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  line-height: 1.3;
+}
+
+.lead {
+  margin: 0 0 22px;
+  color: var(--muted);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 4px;
+  text-decoration: none;
+}
+
+.page-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 28px 0;
+}
+
+.page-link-card {
+  display: block;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgb(21 51 39 / 5%);
+}
+
+.page-link-card:hover {
+  border-color: var(--green);
+  transform: translateY(-1px);
+}
+
+.page-link-card h2 {
+  margin: 8px 0;
+}
+
+.page-link-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.control-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.control-panel label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+select,
+input[type="number"] {
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid #aebdb6;
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+input[type="number"] {
+  width: 120px;
+}
+
+.rule-select {
+  width: 138px;
+  min-height: 36px;
+  font-size: 0.88rem;
+}
+
+.rule-select:disabled {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink);
+  opacity: 1;
+}
+
+button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #76b796;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.primary-button {
+  background: var(--green);
+  color: white;
+}
+
+.primary-button:hover {
+  background: var(--green-dark);
+}
+
+.secondary-button {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+}
+
+.secondary-button:hover {
+  background: var(--green-soft);
+}
+
+.section-title {
+  margin: 18px 0 12px;
+  font-size: 1.2rem;
+  font-weight: 750;
+}
+
+.annual-calendar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#annual-calendar {
+  grid-template-columns: 1fr;
+}
+
+.calendar-semester {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.print-page-heading,
+.print-summary,
+.print-notes,
+.print-area-name,
+.print-category-legend,
+.print-legend {
+  display: none;
+}
+
+.print-month-title {
+  display: none;
+}
+
+.month-card {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 3px 12px rgb(21 51 39 / 4%);
+}
+
+.month-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+}
+
+.calendar-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.calendar-grid th {
+  height: 30px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.calendar-grid th:first-child {
+  color: #a53d3d;
+}
+
+.calendar-grid th:last-child {
+  color: #356a9d;
+}
+
+.calendar-grid td {
+  border: 1px solid #e5ebe7;
+  vertical-align: top;
+}
+
+.month-card .calendar-grid td {
+  height: 72px;
+  padding: 4px;
+}
+
+.day-number {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.outside-day {
+  background: #f7f9f8;
+}
+
+.category-tag {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1px 2px 2px 0;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--green-soft);
+  color: #245c43;
+  font-size: 0.73rem;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.north-akita-page .calendar-semester {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.north-akita-page .print-page-heading {
+  display: block;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px solid #b32c2c;
+  background: #fff;
+  color: #111;
+  text-align: center;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.north-akita-page .print-summary {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(80px, 19%) minmax(0, 1fr);
+  gap: 10px;
+  min-height: 150px;
+  margin: 0;
+}
+
+.north-akita-page .print-area-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 8px;
+  background: #202b82;
+  color: #fff;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.35;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.north-akita-page .print-category-legend {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.north-akita-page .category-legend-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.north-akita-page .print-notes {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 0.8fr 1.4fr;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #e8a54e;
+  background: #fff0cf;
+}
+
+.north-akita-page .print-note-instructions {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+}
+
+.north-akita-page .print-notes p {
+  margin: 0;
+  color: #493515;
+  font-size: 0.85rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.north-akita-page .print-notes .print-back-page-note {
+  color: #e60012;
+  font-weight: 800;
+}
+
+.north-akita-page .print-legend {
+  display: block;
+  color: #c62828;
+  text-align: left;
+}
+
+.north-akita-page .month-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.north-akita-page .month-card h2 {
+  margin: 0 0 3px;
+  color: #202b82;
+  background: transparent;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 800;
+}
+
+.north-akita-page .calendar-grid th {
+  height: 30px;
+  background: #62a44b;
+  color: #fff;
+}
+
+.north-akita-page .calendar-grid th:first-child,
+.north-akita-page .calendar-grid th:last-child {
+  color: #fff;
+}
+
+.north-akita-page .calendar-grid td {
+  border-color: #aeb8b3;
+}
+
+.north-akita-page .day-number.red-date {
+  color: #c62828;
+}
+
+.north-akita-page .calendar-grid td.calendar-day--burnable {
+  background: #f7c9dd;
+}
+
+.north-akita-page .calendar-grid td.calendar-day--non-burnable {
+  background: #bbd4ef;
+}
+
+.north-akita-page .calendar-grid td.calendar-day--plastic,
+.north-akita-page .calendar-grid td.calendar-day--pet,
+.north-akita-page .calendar-grid td.calendar-day--white-tray,
+.north-akita-page .calendar-grid td.calendar-day--paper-carton,
+.north-akita-page .calendar-grid td.calendar-day--paper,
+.north-akita-page .calendar-grid td.calendar-day--bottle,
+.north-akita-page .calendar-grid td.calendar-day--can {
+  background: #d1e7c4;
+}
+
+.north-akita-page .category-tag {
+  margin: 0 2px 1px 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #111;
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.rules-details {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.rules-details summary {
+  padding: 14px 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.rules-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  padding: 0 12px;
+}
+
+.rules-table {
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 0.86rem;
+}
+
+.rules-table th,
+.rules-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.rules-table thead th {
+  background: var(--green-soft);
+}
+
+.rules-table tbody th {
+  background: #f8faf8;
+}
+
+.small-note {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.notice {
+  padding: 12px 14px;
+  border-left: 4px solid #d59841;
+  border-radius: 4px;
+  background: var(--orange-soft);
+  color: #5b492d;
+  font-size: 0.9rem;
+}
+
+.monthly-calendar {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.monthly-grid {
+  width: 100%;
+  min-width: 980px;
+  margin-bottom: 10px;
+}
+
+.monthly-grid th {
+  height: 32px;
+  padding: 4px;
+  border: 1px solid #d5ddd8;
+  background: #f7faf8;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.monthly-grid td {
+  height: 32px;
+  padding: 4px;
+  border: 1px solid #d5ddd8;
+  overflow-wrap: anywhere;
+}
+
+.monthly-grid th:first-child {
+  width: 210px;
+  color: var(--muted);
+}
+
+.monthly-grid .week-label {
+  height: 32px;
+  background: #f7faf8;
+  text-align: center;
+  font-weight: 750;
+}
+
+.monthly-grid th:nth-child(2) {
+  color: #a53d3d;
+}
+
+.monthly-grid th:last-child {
+  color: #356a9d;
+}
+
+.monthly-grid tbody tr:nth-child(n + 3) th {
+  background: #f7f9f8;
+}
+
+.monthly-grid .day-number {
+  display: inline;
+  margin-right: 5px;
+}
+
+.monthly-grid .closed-note {
+  display: inline;
+  font-size: 0.72rem;
+}
+
+.monthly-grid .area-grid {
+  height: 32px;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.monthly-grid .area-line {
+  display: inline-block;
+  width: 20%;
+  min-height: 32px;
+  padding: 5px 2px 0;
+  border-right: 1px solid #edf1ef;
+  text-align: center;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.monthly-grid .area-line:last-child {
+  border-right: 0;
+}
+
+.monthly-grid .copy-week-button {
+  display: block;
+  min-height: 26px;
+  margin: 4px 0 0;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--green-dark);
+  font-size: 0.72rem;
+}
+
+.monthly-grid .copy-week-button:hover {
+  background: var(--green-soft);
+}
+
+.monthly-grid .outside-day {
+  background: #f7f9f8;
+}
+
+.monthly-grid .sunday-cell {
+  background: #fdebec;
+}
+
+.monthly-grid .saturday-cell {
+  background: #edf4ff;
+}
+
+.closed-note {
+  display: block;
+  color: #8a6253;
+  font-size: 0.74rem;
+}
+
+.status-message {
+  min-height: 1.5em;
+  color: var(--green-dark);
+  font-size: 0.9rem;
+}
+
+.status-error {
+  color: #a12626;
+}
+
+@media (max-width: 850px) {
+  .annual-calendar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calendar-semester {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .page-container {
+    width: min(100% - 20px, 520px);
+    margin-top: 20px;
+  }
+
+  .site-header {
+    min-height: 52px;
+    padding: 0 12px;
+  }
+
+  .site-header nav {
+    font-size: 0.8rem;
+  }
+
+  .page-links,
+  .annual-calendar,
+  .calendar-semester {
+    grid-template-columns: 1fr;
+  }
+
+  .control-panel {
+    align-items: stretch;
+  }
+
+  .control-panel label {
+    flex: 1 1 130px;
+  }
+
+  .control-panel button {
+    flex: 1;
+  }
+
+  .north-akita-page .calendar-semester {
+    grid-template-columns: 1fr;
+  }
+
+  .north-akita-page .print-summary {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .north-akita-page .print-area-name {
+    font-size: 0.85rem;
+  }
+
+  .north-akita-page .print-notes {
+    grid-template-columns: 1fr;
+  }
+
+  .month-card {
+    padding: 9px;
+  }
+
+  .month-card .calendar-grid td {
+    height: 58px;
+    padding: 3px;
+  }
+
+  .category-tag {
+    padding: 1px 3px;
+    font-size: 0.66rem;
+  }
+}
+
+@page north-akita {
+  size: 364mm 515mm;
+  margin: 7mm;
+}
+
+@media print {
+  .north-akita-page {
+    page: north-akita;
+    color: #000;
+    background: #fff;
+    font-size: 8pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .north-akita-page .site-header,
+  .north-akita-page .back-link,
+  .north-akita-page h1,
+  .north-akita-page .lead,
+  .north-akita-page .control-panel,
+  .north-akita-page #calendar-title,
+  .north-akita-page .rules-details {
+    display: none !important;
+  }
+
+  .north-akita-page .page-container {
+    width: auto;
+    margin: 0;
+  }
+
+  .north-akita-page #annual-calendar {
+    display: block;
+  }
+
+  .north-akita-page .calendar-semester {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3mm 4mm;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .north-akita-page .calendar-semester:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .north-akita-page .print-page-heading {
+    display: block;
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 2.5mm 0;
+    border: 0.7mm solid #b32c2c;
+    text-align: center;
+    font-size: 38pt;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .north-akita-page .print-area-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 2mm;
+    background: #202b82;
+    color: #fff;
+    text-align: center;
+    font-size: 13pt;
+    font-weight: 800;
+    line-height: 1.35;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+  }
+
+  .north-akita-page .print-summary {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 19% minmax(0, 1fr);
+    gap: 1.5mm;
+    min-height: 88mm;
+    margin: -2mm 0 0;
+  }
+
+  .north-akita-page .print-category-legend {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .north-akita-page .print-legend {
+    display: block;
+    text-align: left;
+  }
+
+  .north-akita-page .print-notes {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 0.8fr 1.4fr;
+    gap: 1mm;
+    margin: -1mm 0 0;
+    padding: 2mm 1.5mm;
+    border: 0.2mm solid #e8a54e;
+    background: #fff0cf;
+  }
+
+  .north-akita-page .print-note-instructions {
+    display: grid;
+    align-content: center;
+    gap: 0.7mm;
+  }
+
+  .north-akita-page .print-notes p {
+    margin: 0;
+    color: #493515;
+    font-size: 8pt;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .north-akita-page .month-card {
+    padding: 1.5mm;
+    border: 0.25mm solid #555;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .north-akita-page .month-card h2 {
+    margin: 0 0 0.7mm;
+    color: #253b82;
+    font-size: 28pt;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .north-akita-page .screen-month-title {
+    display: none;
+  }
+
+  .north-akita-page .print-month-title {
+    display: inline;
+  }
+
+  .north-akita-page .calendar-grid th {
+    height: 6mm;
+    color: #000;
+    font-size: 8pt;
+  }
+
+  .north-akita-page .calendar-grid th:first-child,
+  .north-akita-page .calendar-grid th:last-child {
+    color: #fff;
+  }
+
+  .north-akita-page .calendar-grid thead th {
+    background: #62a44b;
+    color: #fff;
+  }
+
+  .north-akita-page .outside-day {
+    background: transparent;
+  }
+
+  .north-akita-page .month-card .calendar-grid td {
+    height: 15mm;
+    padding: 0.4mm;
+    line-height: 1;
+  }
+
+  .north-akita-page .day-number {
+    margin: 0;
+    font-size: 12pt;
+    line-height: 1.1;
+  }
+
+  .north-akita-page .day-number.red-date {
+    color: #c62828;
+  }
+
+  .north-akita-page .category-tag {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: #000;
+    font-size: 8pt;
+    line-height: 1.1;
+  }
+
+  .north-akita-page .outside-day {
+    background: transparent;
+  }
+
+  .north-akita-page .calendar-grid td,
+  .north-akita-page .month-card,
+  .north-akita-page .calendar-grid th {
+    color: #000;
+  }
+
+  .north-akita-page .outside-day {
+    background: transparent;
+  }
+}
+
