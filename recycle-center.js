@@ -240,6 +240,12 @@
               const areaLine = document.createElement("span");
               areaLine.className = "area-line";
               areaLine.textContent = areaNames[index];
+              const areaNameLength = Array.from(areaNames[index]).length;
+              if (areaNameLength === 1) {
+                areaLine.classList.add("area-line-single");
+              } else if (areaNameLength === 2) {
+                areaLine.classList.add("area-line-short");
+              }
               cell.append(areaLine);
             }
           }
