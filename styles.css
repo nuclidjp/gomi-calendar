@@ -227,7 +227,8 @@ button:disabled {
 .print-notes,
 .print-area-name,
 .print-category-legend,
-.print-legend {
+.print-legend,
+.print-url {
   display: none;
 }
 
@@ -765,6 +766,14 @@ button:disabled {
   .recycle-center-page .page-container {
     width: auto;
     margin: 0;
+  }
+
+  .recycle-center-page .print-url {
+    display: block;
+    margin: 0 0 1mm;
+    color: #000;
+    text-align: right;
+    font-size: 7pt;
   }
 
   .recycle-center-page h1 {
