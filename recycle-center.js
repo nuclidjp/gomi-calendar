@@ -327,6 +327,7 @@
   document.getElementById("previous-month").addEventListener("click", () => changeMonth(-1));
   document.getElementById("next-month").addEventListener("click", () => changeMonth(1));
   document.getElementById("copy-month").addEventListener("click", copyMonth);
+  document.getElementById("print-calendar").addEventListener("click", () => window.print());
   yearInput.addEventListener("input", () => {
     saveViewSettings();
   });
@@ -357,10 +358,10 @@
   function initialize() {
     try {
       if (window.CollectionRules.loadSavedRules()) {
-        status.textContent = "このブラウザーに保存された北秋田市の収集ルールを搬入予定に反映しています。";
+        status.textContent = "このブラウザーに保存された収集ルールを搬入予定に反映しています。";
       }
     } catch (error) {
-      showStorageError(`北秋田市の保存済みルールを読み込めませんでした。Excel初期値を使用します: ${error.message}`);
+      showStorageError(`保存済みルールを読み込めませんでした。Excel初期値を使用します: ${error.message}`);
     }
     try {
       loadViewSettings();

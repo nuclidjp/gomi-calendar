@@ -738,7 +738,103 @@ button:disabled {
   margin: 7mm;
 }
 
+@page recycle-center {
+  size: A3 portrait;
+  margin: 6mm;
+}
+
 @media print {
+  .recycle-center-page {
+    page: recycle-center;
+    color: #000;
+    background: #fff;
+    font-size: 6pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .recycle-center-page .site-header,
+  .recycle-center-page .back-link,
+  .recycle-center-page .lead,
+  .recycle-center-page .control-panel,
+  .recycle-center-page #monthly-calendar-heading,
+  .recycle-center-page #storage-status {
+    display: none !important;
+  }
+
+  .recycle-center-page .page-container {
+    width: auto;
+    margin: 0;
+  }
+
+  .recycle-center-page h1 {
+    margin: 0 0 1mm;
+    text-align: center;
+    font-size: 12pt;
+  }
+
+  .recycle-center-page #month-title {
+    margin: 0 0 2mm;
+    text-align: center;
+    font-size: 9pt;
+  }
+
+  .recycle-center-page .monthly-calendar {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+  }
+
+  .recycle-center-page .monthly-grid {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    table-layout: fixed;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .recycle-center-page .monthly-grid th,
+  .recycle-center-page .monthly-grid td {
+    height: 16px;
+    padding: 1px 2px;
+    font-size: 6pt;
+    line-height: 1;
+  }
+
+  .recycle-center-page .monthly-grid th:first-child {
+    width: 50mm;
+  }
+
+  .recycle-center-page .monthly-grid .week-label {
+    height: 16px;
+  }
+
+  .recycle-center-page .monthly-grid .day-number {
+    margin: 0;
+  }
+
+  .recycle-center-page .monthly-grid .closed-note {
+    font-size: 5pt;
+  }
+
+  .recycle-center-page .monthly-grid .area-grid {
+    height: 16px;
+  }
+
+  .recycle-center-page .monthly-grid .area-line,
+  .recycle-center-page .monthly-grid .area-line-short,
+  .recycle-center-page .monthly-grid .area-line-single {
+    min-height: 16px;
+    font-size: 5pt;
+    line-height: 16px;
+  }
+
+  .recycle-center-page .monthly-grid .area-line {
+    padding: 0;
+  }
+
   .north-akita-page {
     page: north-akita;
     color: #000;

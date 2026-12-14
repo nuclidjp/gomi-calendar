@@ -6,15 +6,15 @@
   <title>リサイクルセンター 月間搬入カレンダー</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="recycle-center-page">
   <header class="site-header">
     <a class="brand" href="index.html">ごみカレンダー</a>
-    <nav><a href="north-akita.html">北秋田市 年度カレンダー</a></nav>
+    <nav><a href="north-akita.html">年度カレンダー</a></nav>
   </header>
   <main class="page-container">
     <a class="back-link" href="index.html">← カレンダー選択へ</a>
     <h1>リサイクルセンター 搬入カレンダー</h1>
-    <p class="lead">北秋田市の収集日に合わせた月間の搬入予定です。</p>
+    <p class="lead">収集日に合わせた月間の搬入予定です。</p>
     <h2 id="monthly-calendar-heading">リサイクルセンター搬入カレンダー（月間）</h2>
     <section class="control-panel" aria-label="表示する年月">
       <button id="previous-month" class="secondary-button" type="button">前月</button>
@@ -28,6 +28,7 @@
       </label>
       <button id="next-month" class="secondary-button" type="button">次月</button>
       <button id="copy-month" class="primary-button" type="button">月全体をコピー</button>
+      <button id="print-calendar" class="secondary-button" type="button">印刷</button>
     </section>
     <p id="month-title" class="section-title" aria-live="polite"></p>
     <div id="storage-status" class="status-message" role="status" aria-live="polite"></div>
