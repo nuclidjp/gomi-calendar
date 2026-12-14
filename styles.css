@@ -630,21 +630,6 @@ button:disabled {
   border-right: 0;
 }
 
-.monthly-grid .copy-week-button {
-  display: block;
-  min-height: 26px;
-  margin: 4px 0 0;
-  padding: 2px 7px;
-  border: 1px solid var(--line);
-  background: white;
-  color: var(--green-dark);
-  font-size: 0.72rem;
-}
-
-.monthly-grid .copy-week-button:hover {
-  background: var(--green-soft);
-}
-
 .monthly-grid .outside-day {
   background: #f7f9f8;
 }

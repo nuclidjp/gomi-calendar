@@ -179,12 +179,6 @@
       const dateLabel = document.createElement("th");
       dateLabel.scope = "row";
       dateLabel.textContent = "日付";
-      const copyWeekButton = document.createElement("button");
-      copyWeekButton.type = "button";
-      copyWeekButton.className = "copy-week-button";
-      copyWeekButton.textContent = "1週間コピー";
-      copyWeekButton.addEventListener("click", () => copyWeek(dates, month, weekNumber));
-      dateLabel.append(copyWeekButton);
       dateRow.append(dateLabel);
       for (const date of dates) {
         const dateCell = document.createElement("td");
@@ -258,55 +252,6 @@
       weeklyTables.push(table);
     }
     calendar.replaceChildren(...weeklyTables);
-  }
-
-  async function copyWeek(dates, month, weekNumber) {
-    const dateRow = dates.flatMap((date) => {
-      if (date.getMonth() !== month) {
-        return ["", "", "", "", ""];
-      }
-      return [String(date.getDate()), "", "", "", ""];
-    });
-    const lines = [
-      [`第${weekNumber}週`, ...Array(34).fill("")].join("\t"),
-      dateRow.join("\t")
-    ];
-
-    for (const { key } of monthlyCategories) {
-      const categoryRow = [];
-      for (const date of dates) {
-        if (date.getMonth() !== month) {
-          categoryRow.push("", "", "", "", "");
-          continue;
-        }
-        const events = allAreaEvents(date);
-        const areaNames = events.get(key) || [];
-        categoryRow.push(...arrangeAreas(areaNames));
-      }
-      lines.push(categoryRow.join("\t"));
-    }
-
-    const text = lines.join("\n");
-    try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = "1週間分の搬入予定をコピーしました。";
-      status.classList.remove("status-error");
-    } catch (error) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.append(textarea);
-      textarea.select();
-      const copied = document.execCommand("copy");
-      textarea.remove();
-      if (copied) {
-        status.textContent = "1週間分の搬入予定をコピーしました。";
-        status.classList.remove("status-error");
-      } else {
-        showStorageError("クリップボードへのコピーに失敗しました。");
-      }
-    }
   }
 
   async function copyMonth() {
